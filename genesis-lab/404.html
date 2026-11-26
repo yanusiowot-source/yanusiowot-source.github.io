@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#09061a" />
     <meta
       name="description"
-      content="A cosmological laboratory. Sculpt ΛCDM, watch a galaxy, hunt four corridors. The physics is not for sale."
+      content="Нажми ссылку — откроется небо. Tap to open the sky."
     />
-    <meta property="og:title" content="Genesis Engine" />
+    <meta property="og:title" content="Небо" />
     <meta
       property="og:description"
-      content="A cosmological laboratory. The physics is not for sale."
+      content="Нажми ссылку. Диск галактики откроется в телефоне."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yanusiowot-source.github.io/genesis-lab/" />
@@ -28,17 +28,35 @@
       as="style"
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=optional"
     />
-    <script type="module" crossorigin src="./assets/index-BZwKclbf.js"></script>
+    <script type="module" crossorigin src="./assets/index-CRvPS417.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dd_uD5pT.js">
-    <link rel="modulepreload" crossorigin href="./assets/copy-CctzR26f.js">
-    <link rel="modulepreload" crossorigin href="./assets/sky-h6tXPf23.js">
-    <link rel="modulepreload" crossorigin href="./assets/lucide-E2ee2o8e.js">
-    <link rel="modulepreload" crossorigin href="./assets/dist-DkLWYWpR.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-BwZbtbcn.js">
+    <link rel="modulepreload" crossorigin href="./assets/sky-Ci_1rw5Z.js">
+    <link rel="modulepreload" crossorigin href="./assets/lucide-FeIdV-QC.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DaPrmM8R.js">
     <link rel="modulepreload" crossorigin href="./assets/utils-DojpP95n.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Cc988XdV.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-qwA2u66U.css">
   </head>
-  <body>
+  <body style="margin:0;background:#09061a;color:#f4efe6">
+    <div id="boot" role="status">
+      <p class="boot-line" id="boot-line">The sky is still gathering</p>
+    </div>
     <div id="root"></div>
+    <script>
+      (() => {
+        var ru = /(?:^|[?&])ru(?:[=&]|$)/.test(location.search) || /(?:^|[?&])lang=ru(?:&|$)/.test(location.search);
+        var line = document.getElementById("boot-line");
+        if (ru && line) line.textContent = "Небо ещё собирается";
+        if (ru) document.documentElement.dataset.show = "1";
+        setTimeout(function () {
+          if (document.documentElement.dataset.boot === "done") return;
+          if (!line) return;
+          line.textContent = ru
+            ? "Если пусто — открой ссылку в Chrome"
+            : "If this stays empty, open the link in Chrome";
+        }, 12000);
+      })();
+    </script>
     <script>
       (() => {
         var h =
